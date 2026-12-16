@@ -1,0 +1,547 @@
+/* ==========================================================================
+   Connectly – Página educativa (education.html)
+   Se carga después de styles.css y reutiliza sus tokens.
+   ========================================================================== */
+
+.edu-hero {
+  padding: 3.5rem 0 3rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgb(79 70 229 / 0.12), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgb(14 165 164 / 0.14), transparent 40%),
+    var(--card);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.edu-hero h1 {
+  max-width: 760px;
+  margin-inline: auto;
+  font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  animation: rise-in 0.5s var(--ease-out) both;
+}
+
+.edu-hero p {
+  max-width: 640px;
+  margin: 0.75rem auto 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.edu-hero__badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.edu-hero--attempt .edu-hero__badge {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.edu-hero--report .edu-hero__badge {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.edu-content {
+  display: grid;
+  gap: 3rem;
+  padding: 2.5rem 0 3rem;
+}
+
+.edu-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.edu-section.card {
+  padding: 2rem;
+}
+
+.edu-num {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--teal);
+  letter-spacing: 0.05em;
+}
+
+.lead {
+  max-width: 760px;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+.note {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--warn);
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  color: var(--ink-soft);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.two-col--center {
+  align-items: center;
+}
+
+/* --- Señales de la simulación --- */
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.signal {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.signal p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.signal__n,
+.flag-marker {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* --- Flujo de un ataque --- */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+  counter-reset: flow;
+}
+
+.flow__step {
+  position: relative;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.flow__step strong {
+  display: block;
+  color: var(--brand);
+}
+
+.flow__step span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* --- Tácticas / buenas prácticas --- */
+.tactic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.tactic {
+  padding: 1.2rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--warn);
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s ease;
+}
+
+.tactic:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.tactic h3 {
+  font-size: 1rem;
+}
+
+.tactic p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tactic--good {
+  border-top-color: var(--teal);
+}
+
+/* --- Maqueta de navegador ficticia --- */
+.browser-mock {
+  margin: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.browser-mock__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  background: #f3f4f6;
+  border-bottom: 1px solid var(--line);
+}
+
+.browser-mock__dots {
+  display: flex;
+  gap: 5px;
+}
+
+.browser-mock__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.browser-mock__url {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  flex: 1;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: var(--card);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.browser-mock .flag-marker {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  font-family: var(--font);
+}
+
+.browser-mock__page {
+  display: grid;
+  gap: 0.6rem;
+  width: min(280px, 100%);
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.mock-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #6d28d9;
+}
+
+.mock-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mock-field {
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--field);
+}
+
+.mock-field--code {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.5rem;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mock-btn {
+  padding: 0.55rem;
+  border-radius: var(--radius-sm);
+  background: #6d28d9;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.browser-mock figcaption,
+.message-mock figcaption {
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.flag-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flag;
+}
+
+.flag-list li {
+  position: relative;
+  padding-left: 2.4rem;
+  counter-increment: flag;
+  color: var(--ink-soft);
+}
+
+.flag-list li::before {
+  content: counter(flag);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.flag-list strong {
+  color: var(--ink);
+}
+
+/* --- Tabla de dominios --- */
+.domain-table code {
+  white-space: nowrap;
+}
+
+/* --- Mensaje ficticio --- */
+.message-mock {
+  margin: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.message-mock__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.message-mock__head .avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 13px;
+}
+
+.message-mock__head small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.message-mock__bubble {
+  margin: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--bg);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.message-mock mark {
+  background: #fee2e2;
+  color: var(--danger);
+  padding: 0 0.15rem;
+  border-radius: 3px;
+}
+
+.fake-link {
+  color: var(--brand);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.checklist--spaced {
+  gap: 0.85rem;
+}
+
+/* --- Qué hacer --- */
+.action-card {
+  padding: 1.5rem;
+  border-top: 4px solid var(--teal);
+}
+
+.action-card--alert {
+  border-top-color: var(--danger);
+}
+
+.action-card h3 {
+  font-size: 1.05rem;
+}
+
+.action-card ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--ink-soft);
+}
+
+.action-card li + li {
+  margin-top: 0.4rem;
+}
+
+/* --- Cuestionario --- */
+.quiz__progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.quiz__progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--gradient);
+  transition: width 0.35s var(--ease-out);
+}
+
+.quiz__counter {
+  margin: 0.6rem 0 1rem;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.quiz__card,
+.quiz__result {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--bg);
+  animation: fade-in 0.25s ease;
+}
+
+.quiz__scenario {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.quiz__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.quiz__options .btn {
+  flex: 1 1 160px;
+}
+
+.quiz__options .btn.is-correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.quiz__options .btn.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.quiz__options .btn:disabled {
+  cursor: default;
+}
+
+.quiz__feedback {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.quiz__score {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 860px) {
+  .two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topbar nav {
+    font-size: 13px;
+    gap: 0.25rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .edu-section.card {
+    padding: 1.25rem;
+  }
+
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .domain-table code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

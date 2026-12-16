@@ -1,0 +1,380 @@
+/* ==========================================================================
+   Connectly – pantalla de acceso simulada (simulation.html)
+   Maquetación de dos columnas en modo oscuro, inspirada en el lenguaje
+   visual de los logins de redes sociales actuales, con identidad propia.
+   Se carga DESPUÉS de styles.css y solo afecta a body.page-simulation.
+   ========================================================================== */
+
+.page-simulation {
+  --sx-bg-left: #0c1014;
+  --sx-bg-right: #1c1e21;
+  --sx-divider: #3a3d41;
+  --sx-text: #f5f5f5;
+  --sx-text-soft: #e4e6eb;
+  --sx-muted: #a8acb2;
+  --sx-field-line: #44484d;
+  --sx-field-line-hover: #5d6268;
+  --sx-field-focus: #a8acb2;
+  --sx-blue: #0064e0;
+  --sx-blue-hover: #0058c6;
+  --sx-blue-dim: #1b4a86;
+  --sx-link: #4aa3ff;
+  --sx-muted-btn: #2a2c30;
+  --sx-muted-btn-hover: #323539;
+  --sx-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  background: var(--sx-bg-right);
+  color: var(--sx-text);
+  font-family: var(--sx-font);
+}
+
+/* --- Aviso de laboratorio adaptado al modo oscuro --- */
+.page-simulation .lab-banner {
+  background: #2b2106;
+  border-bottom-color: #5a4512;
+  color: #fcd34d;
+}
+
+.page-simulation .lab-banner a {
+  color: #fde68a;
+}
+
+/* --- Rejilla de dos columnas --- */
+.split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* --- Columna izquierda --- */
+.split__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 48px 48px 64px;
+  border-right: 2px solid var(--sx-divider);
+  background:
+    radial-gradient(60% 50% at 70% 55%, rgb(255 255 255 / 0.05), transparent 70%),
+    radial-gradient(45% 40% at 20% 85%, rgb(79 70 229 / 0.08), transparent 70%),
+    var(--sx-bg-left);
+  overflow: hidden;
+}
+
+.split__logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+}
+
+.split__headline {
+  margin: auto 0;
+  padding-bottom: 72px;
+  text-align: center;
+  font-size: clamp(1.75rem, 2.7vw, 3rem);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: -0.01em;
+  color: var(--sx-text);
+}
+
+.split__highlight {
+  background: linear-gradient(90deg, #818cf8 0%, #a78bfa 45%, #2dd4bf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* --- Columna derecha --- */
+.split__auth {
+  display: flex;
+  justify-content: center;
+  padding: 0 clamp(32px, 4.4vw, 80px);
+  background:
+    radial-gradient(55% 45% at 55% 50%, rgb(255 255 255 / 0.035), transparent 70%),
+    var(--sx-bg-right);
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 768px;
+  padding: 104px 0 32px;
+}
+
+.login__brand-mobile {
+  display: none;
+}
+
+.login__title {
+  margin: 0 0 34px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--sx-text);
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Campo con etiqueta flotante --- */
+.ifield {
+  position: relative;
+  display: block;
+}
+
+.ifield__input {
+  display: block;
+  width: 100%;
+  height: 72px;
+  padding: 28px 18px 10px;
+  border: 1px solid var(--sx-field-line);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--sx-text);
+  font: inherit;
+  font-size: 17px; /* Evita el zoom automático en iOS. */
+  cursor: default;
+  caret-color: transparent;
+  transition: border-color 0.15s ease;
+}
+
+.ifield__input:hover {
+  border-color: var(--sx-field-line-hover);
+}
+
+.ifield__input:focus {
+  outline: none;
+  border-color: var(--sx-field-focus);
+}
+
+.ifield__input:focus-visible {
+  box-shadow: 0 0 0 2px rgb(74 163 255 / 0.35);
+}
+
+.ifield__label {
+  position: absolute;
+  left: 19px;
+  right: 18px;
+  top: 50%;
+  overflow: hidden;
+  color: var(--sx-muted);
+  font-size: 17px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  pointer-events: none;
+  transition:
+    top 0.15s ease,
+    font-size 0.15s ease;
+}
+
+.ifield__input:focus + .ifield__label {
+  top: 22px;
+  font-size: 12.5px;
+}
+
+.login__hint {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #5a4512;
+  border-radius: 12px;
+  background: #2b2106;
+  color: #fcd34d;
+  font-size: 13px;
+  animation: fade-in 0.25s ease;
+}
+
+/* --- Botones tipo píldora --- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 52px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--sx-link);
+  outline-offset: 2px;
+}
+
+.pill svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* El botón principal arranca "apagado", como cuando los campos están vacíos,
+   y se ilumina al interactuar o al pasar el cursor (siempre es pulsable). */
+.pill--primary {
+  margin-top: 26px;
+  background: var(--sx-blue-dim);
+  color: rgb(255 255 255 / 0.55);
+}
+
+.pill--primary:hover,
+.has-interacted .pill--primary {
+  background: var(--sx-blue);
+  color: #fff;
+}
+
+.has-interacted .pill--primary:hover {
+  background: var(--sx-blue-hover);
+}
+
+.pill--muted {
+  background: var(--sx-muted-btn);
+  color: var(--sx-text-soft);
+}
+
+.pill--muted:hover {
+  background: var(--sx-muted-btn-hover);
+}
+
+.pill--muted svg {
+  color: #f59e0b;
+}
+
+.pill--outline {
+  border-color: var(--sx-link);
+  background: transparent;
+  color: var(--sx-link);
+}
+
+.pill--outline:hover {
+  background: rgb(74 163 255 / 0.08);
+}
+
+.login__forgot {
+  align-self: center;
+  margin-top: 40px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--sx-text);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login__forgot:hover {
+  text-decoration: underline;
+}
+
+.login__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 88px;
+}
+
+/* --- Pie de página --- */
+.split-footer {
+  padding: 20px 16px 24px;
+  border-top: 1px solid #2a2c30;
+  background: var(--sx-bg-left);
+  color: var(--sx-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.split-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-bottom: 10px;
+}
+
+.split-footer a {
+  color: var(--sx-muted);
+}
+
+.split-footer a:hover {
+  text-decoration: underline;
+}
+
+.split-footer p {
+  margin: 0;
+}
+
+/* --- Toast oscuro --- */
+.page-simulation .toast {
+  background: #f5f5f5;
+  color: #1c1e21;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1100px) {
+  .split__hero {
+    padding: 40px 32px 40px 40px;
+  }
+
+  .split__auth {
+    padding: 0 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split__hero {
+    display: none;
+  }
+
+  .split__auth {
+    padding: 0 20px;
+  }
+
+  .login {
+    max-width: 440px;
+    padding: 40px 0 28px;
+  }
+
+  .login__brand-mobile {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+
+  .login__brand-mobile img {
+    border-radius: 16px;
+  }
+
+  .login__title {
+    text-align: center;
+  }
+
+  .login__bottom {
+    padding-top: 48px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ifield__label {
+    font-size: 14px;
+  }
+}

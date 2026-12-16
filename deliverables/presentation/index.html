@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connectly – Presentación académica</title>
+    <style>
+      :root {
+        --ink: #0f172a; --muted: #64748b; --line: #e2e8f0;
+        --brand: #4f46e5; --brand2: #0ea5a4; --warn: #b45309; --danger: #dc2626; --ok: #047857;
+        --grad: linear-gradient(135deg, #4f46e5, #0ea5a4);
+        --font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; }
+      body {
+        font-family: var(--font); color: var(--ink); background: #0b1020;
+        display: grid; place-items: center; overflow: hidden;
+      }
+      .deck {
+        position: relative; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh);
+        background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.5); overflow: hidden;
+      }
+      .slide {
+        position: absolute; inset: 0; padding: 6% 8%;
+        display: none; flex-direction: column; justify-content: center;
+        animation: in .35s ease;
+      }
+      .slide.active { display: flex; }
+      @keyframes in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      h1 { font-size: 3.2vw; line-height: 1.1; letter-spacing: -.02em; }
+      h2 { font-size: 2.3vw; letter-spacing: -.02em; margin-bottom: .8em; }
+      h2 .n { color: var(--brand2); font-size: .6em; font-weight: 800; }
+      p, li { font-size: 1.35vw; line-height: 1.6; color: var(--ink); }
+      .muted { color: var(--muted); }
+      ul { padding-left: 1.3em; display: grid; gap: .45em; }
+      .eyebrow { color: var(--brand); font-weight: 800; font-size: 1.1vw; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 1em; }
+      .cover { background: var(--grad); color: #fff; }
+      .cover h1, .cover p { color: #fff; }
+      .cover .eyebrow { color: rgba(255,255,255,.85); }
+      .logo { display: inline-flex; align-items: center; gap: .5em; font-weight: 800; font-size: 1.6vw; margin-bottom: 1.5em; }
+      .logo svg { width: 2em; height: 2em; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; }
+      .grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1em; }
+      .card { border: 1px solid var(--line); border-radius: 14px; padding: 1.2em 1.3em; background: #fff; }
+      .card h3 { font-size: 1.3vw; margin-bottom: .3em; }
+      .card p { font-size: 1.05vw; color: var(--muted); }
+      .card.t { border-top: 4px solid var(--brand2); }
+      .card.w { border-top: 4px solid var(--warn); }
+      .card.d { border-top: 4px solid var(--danger); }
+      .pill { display: inline-block; padding: .15em .7em; border-radius: 999px; font-size: .95vw; font-weight: 700; }
+      .pill.ok { background: #ecfdf5; color: var(--ok); } .pill.no { background: #fef2f2; color: var(--danger); }
+      table { width: 100%; border-collapse: collapse; font-size: 1.05vw; }
+      th, td { text-align: left; padding: .45em .6em; border-bottom: 1px solid var(--line); }
+      th { color: var(--muted); font-size: .9vw; text-transform: uppercase; letter-spacing: .05em; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #eef2ff; color: #4338ca; padding: .05em .35em; border-radius: 5px; font-size: .95em; }
+      .flow { display: flex; align-items: center; gap: .6em; flex-wrap: wrap; margin-top: 1em; }
+      .flow .step { background: #eef2ff; color: #4338ca; border-radius: 10px; padding: .5em .8em; font-weight: 700; font-size: 1.05vw; }
+      .flow .arr { color: var(--muted); font-weight: 800; }
+      .big { font-size: 4vw; font-weight: 800; color: var(--brand); letter-spacing: -.03em; }
+      .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 1em; margin-top: 1em; }
+      .kpi { text-align: center; border: 1px solid var(--line); border-radius: 14px; padding: 1em; }
+      .kpi b { display: block; font-size: 2.6vw; color: var(--brand); }
+      .kpi span { font-size: 1vw; color: var(--muted); }
+      footer { position: absolute; left: 8%; right: 8%; bottom: 7.5%; display: flex; justify-content: space-between; align-items: center; font-size: .9vw; color: var(--muted); }
+      .slide { padding-bottom: 12%; }
+      .cover + footer, .slide.cover footer { color: rgba(255,255,255,.8); }
+      .bar { position: absolute; top: 0; left: 0; height: 5px; background: var(--grad); transition: width .3s ease; z-index: 5; }
+      .nav { position: absolute; bottom: 2.5%; right: 8%; display: flex; gap: .4em; z-index: 5; }
+      .nav button { border: 1px solid var(--line); background: #fff; width: 2.4vw; height: 2.4vw; min-width: 34px; min-height: 34px; border-radius: 8px; cursor: pointer; font-size: 1.2vw; color: var(--ink); }
+      .nav button:hover { background: #f1f5f9; }
+      .hint { position: absolute; bottom: 2.5%; left: 8%; font-size: .85vw; color: var(--muted); z-index: 5; }
+      .slide.cover .hint, .slide.cover .nav button { color: #fff; border-color: rgba(255,255,255,.4); background: transparent; }
+      @media (max-width: 700px) { h1 { font-size: 7vw; } h2 { font-size: 5vw; } p,li { font-size: 3.2vw; } }
+    </style>
+  </head>
+  <body>
+    <div class="deck" id="deck">
+      <div class="bar" id="bar"></div>
+
+      <!-- 1 Portada -->
+      <section class="slide cover active">
+        <div class="logo">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="rgba(255,255,255,.18)"/><path d="M44 21.5a15 15 0 1 0 0 21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="21.5" r="4.5" fill="#fff"/><circle cx="44" cy="42.5" r="4.5" fill="#fff"/></svg>
+          Connectly
+        </div>
+        <div class="eyebrow">Laboratorio académico de ciberseguridad</div>
+        <h1>Connectly<br />Phishing Awareness Lab</h1>
+        <p style="margin-top:1em;max-width:70%">Simulación educativa de phishing en un entorno controlado y aislado para comprender la ingeniería social y aprender a detectarla.</p>
+        <footer><span>Proyecto universitario · Marca ficticia</span><span>Solo 127.0.0.1 · Sin credenciales reales</span></footer>
+      </section>
+
+      <!-- 2 Problema -->
+      <section class="slide">
+        <div class="eyebrow">El problema</div>
+        <h2>El eslabón más débil no es técnico</h2>
+        <div class="grid2">
+          <div>
+            <p>El phishing no vulnera sistemas: <b>manipula a las personas</b> para que entreguen sus credenciales en páginas falsas.</p>
+            <p style="margin-top:.8em" class="muted">Es una de las causas más frecuentes de brechas de seguridad, porque basta un clic y un descuido.</p>
+          </div>
+          <div class="card d">
+            <h3>La pregunta del laboratorio</h3>
+            <p style="font-size:1.2vw;color:var(--ink)">¿Cómo entrenar el reflejo de <b>dudar y verificar</b> sin poner en riesgo a nadie ni capturar datos reales?</p>
+          </div>
+        </div>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>2 / 14</span></footer>
+      </section>
+
+      <!-- 3 Objetivos -->
+      <section class="slide">
+        <div class="eyebrow">Objetivos</div>
+        <h2>Qué buscamos demostrar</h2>
+        <div class="grid3">
+          <div class="card t"><h3>Comprender</h3><p>El funcionamiento de la ingeniería social y la vulnerabilidad del factor humano.</p></div>
+          <div class="card t"><h3>Simular</h3><p>La estructura de una página de phishing y el registro de la interacción, sin capturar credenciales.</p></div>
+          <div class="card t"><h3>Detectar</h3><p>Las señales de alerta y las técnicas de prevención y mitigación.</p></div>
+        </div>
+        <p style="margin-top:1.2em" class="muted">Todo en un laboratorio local, ético y reproducible.</p>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>3 / 14</span></footer>
+      </section>
+
+      <!-- 4 Arquitectura -->
+      <section class="slide">
+        <div class="eyebrow">Diseño</div>
+        <h2><span class="n">01</span> Arquitectura por capas</h2>
+        <div class="flow">
+          <span class="step">Navegador</span><span class="arr">→</span>
+          <span class="step">Middleware de seguridad</span><span class="arr">→</span>
+          <span class="step">Controladores</span><span class="arr">→</span>
+          <span class="step">Servicios</span><span class="arr">→</span>
+          <span class="step">Repositorios</span><span class="arr">→</span>
+          <span class="step">SQLite</span>
+        </div>
+        <div class="grid2" style="margin-top:1.4em">
+          <div class="card"><h3>Frontend</h3><p>HTML5, CSS3 y JavaScript vanilla. Sin frameworks ni CDNs.</p></div>
+          <div class="card"><h3>Backend</h3><p>Node.js + Express 5. API REST validada. Chart.js servido localmente.</p></div>
+        </div>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>4 / 14</span></footer>
+      </section>
+
+      <!-- 5 Base de datos -->
+      <section class="slide">
+        <div class="eyebrow">Persistencia</div>
+        <h2><span class="n">02</span> Datos sintéticos, 3 tablas</h2>
+        <div class="flow" style="margin-bottom:1em">
+          <span class="step">event_types</span><span class="arr">1 ─&lt; N</span>
+          <span class="step">events</span><span class="arr">N &gt;─ 1</span>
+          <span class="step">campaigns</span>
+        </div>
+        <p><code>events(id, campaign_id, event_type, event_status, created_at)</code></p>
+        <p style="margin-top:.8em"><span class="pill no">Nunca</span> usuarios, contraseñas, sesiones, cookies ni direcciones IP. Claves foráneas, índices y consultas preparadas.</p>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>5 / 14</span></footer>
+      </section>
+
+      <!-- 6 Simulación -->
+      <section class="slide">
+        <div class="eyebrow">Implementación</div>
+        <h2><span class="n">03</span> El recorrido de la simulación</h2>
+        <div class="flow">
+          <span class="step">Visita</span><span class="arr">→</span>
+          <span class="step">Interacción</span><span class="arr">→</span>
+          <span class="step">«Entrar» / «Reportar»</span><span class="arr">→</span>
+          <span class="step">Revelación</span><span class="arr">→</span>
+          <span class="step">Página educativa</span>
+        </div>
+        <div class="card w" style="margin-top:1.4em">
+          <h3>Garantía ética</h3>
+          <p style="font-size:1.15vw;color:var(--ink)">Los campos son de <b>solo lectura</b>, sin atributo <code>name</code>, y el JavaScript <b>nunca lee su valor</b>. Se registra la intención (clic), no el contenido.</p>
+        </div>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>6 / 14</span></footer>
+      </section>
+
+      <!-- 7 Ingeniería social -->
+      <section class="slide">
+        <div class="eyebrow">Análisis</div>
+        <h2>Seis disparadores psicológicos</h2>
+        <div class="grid3">
+          <div class="card"><h3>Urgencia</h3><p>Plazos de horas que impiden pensar.</p></div>
+          <div class="card"><h3>Miedo</h3><p>Alertas que activan "lucha o huida".</p></div>
+          <div class="card"><h3>Autoridad</h3><p>Suplantar soporte o dirección.</p></div>
+          <div class="card"><h3>Curiosidad</h3><p>"¿Eres tú en esta foto?".</p></div>
+          <div class="card"><h3>Confianza</h3><p>Mensajes de contactos robados.</p></div>
+          <div class="card"><h3>Escasez</h3><p>"Solo hoy / quedan X plazas".</p></div>
+        </div>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>7 / 14</span></footer>
+      </section>
+
+      <!-- 8 Detección -->
+      <section class="slide">
+        <div class="eyebrow">Mitigación</div>
+        <h2>Cómo leer una URL</h2>
+        <p style="font-size:1.6vw"><code>https://connectly.example<b style="color:var(--danger)">.account-check.xyz</b>/login</code></p>
+        <p style="margin-top:1em">El dominio real son las <b>dos etiquetas antes de la primera «/»</b>: aquí <code>account-check.xyz</code>, no <code>connectly</code>.</p>
+        <ul style="margin-top:1em">
+          <li><b>El candado</b> solo indica cifrado, no legitimidad.</li>
+          <li><b>El gestor de contraseñas</b> que no autocompleta es una señal potente.</li>
+          <li><b>Entra por tu camino:</b> app oficial o marcador, nunca por el enlace de un mensaje.</li>
+        </ul>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>8 / 14</span></footer>
+      </section>
+
+      <!-- 9 Defensa multicapa -->
+      <section class="slide">
+        <div class="eyebrow">Defensa</div>
+        <h2>Estrategia multicapa</h2>
+        <div class="flow">
+          <span class="step">Correo<br>SPF·DKIM·DMARC</span><span class="arr">→</span>
+          <span class="step">Red<br>DNS Filtering</span><span class="arr">→</span>
+          <span class="step">Navegador<br>Safe Browsing</span><span class="arr">→</span>
+          <span class="step">Identidad<br>MFA·Passkeys</span><span class="arr">→</span>
+          <span class="step">Persona<br>Formación</span><span class="arr">→</span>
+          <span class="step">Respuesta<br>Incidentes</span>
+        </div>
+        <p style="margin-top:1.4em" class="muted">Si una capa falla, la siguiente reduce la probabilidad o el impacto. Las <b>passkeys</b> son el control más fuerte: no funcionan en un dominio falso.</p>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>9 / 14</span></footer>
+      </section>
+
+      <!-- 10 Riesgos -->
+      <section class="slide">
+        <div class="eyebrow">Análisis de riesgos</div>
+        <h2>Riesgo = Probabilidad × Impacto</h2>
+        <table>
+          <thead><tr><th>Escenario</th><th>Prob.</th><th>Impacto</th><th>Nivel</th></tr></thead>
+          <tbody>
+            <tr><td>Robo de credenciales por login falso</td><td>4</td><td>5</td><td><span class="pill no">20 · Crítico</span></td></tr>
+            <tr><td>Compromiso de correo corporativo (BEC)</td><td>3</td><td>5</td><td><span class="pill no">15 · Crítico</span></td></tr>
+            <tr><td>Reutilización de contraseña</td><td>4</td><td>3</td><td><span class="pill" style="background:#fffbeb;color:var(--warn)">12 · Alto</span></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1em" class="muted">Con passkeys/MFA + formación + DNS filtering, el riesgo residual baja a <b>bajo</b>.</p>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>10 / 14</span></footer>
+      </section>
+
+      <!-- 11 Seguridad del lab -->
+      <section class="slide">
+        <div class="eyebrow">Ética y seguridad</div>
+        <h2>Un laboratorio imposible de usar como arma</h2>
+        <div class="grid2">
+          <ul>
+            <li>Servidor solo en <code>127.0.0.1</code> + verificación de <code>Host</code>.</li>
+            <li>Helmet con CSP estricta; sin scripts en línea.</li>
+            <li>Validación con lista blanca; rechazo de propiedades extra.</li>
+            <li>Consultas SQL preparadas y claves foráneas.</li>
+          </ul>
+          <ul>
+            <li>Rate limiting sin procesar la IP.</li>
+            <li>Identidad ficticia y aviso de laboratorio visibles.</li>
+            <li>Sin conexión a Internet (red interna VirtualBox).</li>
+            <li>"Privacy by design": el esquema no admite datos personales.</li>
+          </ul>
+        </div>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>11 / 14</span></footer>
+      </section>
+
+      <!-- 12 Dashboard -->
+      <section class="slide">
+        <div class="eyebrow">Resultados</div>
+        <h2>Trazabilidad anónima en el dashboard</h2>
+        <p>Cada campaña se mide por separado: visitas, intentos, reportes y <b>porcentaje de interacción</b> (intentos ÷ visitas).</p>
+        <div class="kpis">
+          <div class="kpi"><b>Visitas</b><span>aperturas</span></div>
+          <div class="kpi"><b>Intentos</b><span>pulsaron «Entrar»</span></div>
+          <div class="kpi"><b>Reportes</b><span>detectaron el fraude</span></div>
+          <div class="kpi"><b>%</b><span>interacción</span></div>
+        </div>
+        <p style="margin-top:1em" class="muted">Gráficas con Chart.js servido localmente. Ninguna información personal.</p>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>12 / 14</span></footer>
+      </section>
+
+      <!-- 13 Pruebas -->
+      <section class="slide">
+        <div class="eyebrow">Calidad</div>
+        <h2>Verificado, no afirmado</h2>
+        <div class="grid2" style="align-items:center">
+          <div><div class="big">94</div><p>pruebas automáticas con <code>node:test</code>, todas superadas.</p></div>
+          <ul>
+            <li>Servidor: arranca solo en 127.0.0.1 y crea las tablas.</li>
+            <li>Base de datos: esquema, claves foráneas, cascada.</li>
+            <li>API: acepta eventos válidos, rechaza credenciales y props extra.</li>
+            <li>Seguridad: CSP, Host, CSRF, rate limit, path traversal.</li>
+          </ul>
+        </div>
+        <footer><span>Connectly – Phishing Awareness Lab</span><span>13 / 14</span></footer>
+      </section>
+
+      <!-- 14 Cierre -->
+      <section class="slide cover">
+        <div class="eyebrow">Conclusión</div>
+        <h1>Detenerse, dudar, verificar</h1>
+        <p style="margin-top:1em;max-width:70%">La contramedida más eficaz contra la ingeniería social es un hábito. Connectly entrena ese reflejo sin riesgo: una simulación ética, aislada y medible.</p>
+        <footer><span>Gracias</span><span>Connectly – Phishing Awareness Lab</span></footer>
+      </section>
+
+      <div class="hint">← → o barra espaciadora para navegar · F pantalla completa</div>
+      <div class="nav"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+        var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+        var bar = document.getElementById('bar');
+        var i = 0;
+        function show(n) {
+          i = Math.max(0, Math.min(slides.length - 1, n));
+          slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+          bar.style.width = ((i + 1) / slides.length * 100) + '%';
+        }
+        document.getElementById('next').addEventListener('click', function () { show(i + 1); });
+        document.getElementById('prev').addEventListener('click', function () { show(i - 1); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(i + 1); }
+          else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+          else if (e.key === 'Home') show(0);
+          else if (e.key === 'End') show(slides.length - 1);
+          else if (e.key.toLowerCase() === 'f') {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else document.exitFullscreen();
+          }
+        });
+        show(0);
+      })();
+    </script>
+  </body>
+</html>

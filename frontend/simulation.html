@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Simulación educativa de Connectly, una red social ficticia para practicar la detección de phishing." />
+    <title>Connectly · Simulación de laboratorio</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/simulation.css" />
+    <script src="/js/tracker.js" defer></script>
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body class="page-simulation">
+    <!-- Aviso de laboratorio: siempre visible (y una de las "pistas" a detectar). -->
+    <div class="lab-banner" role="note">
+      <div class="lab-banner__inner">
+        <svg class="lab-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 10 12 5 2 10l10 5 10-5Z" /><path d="M6 12v5c3 2 9 2 12 0v-5" />
+        </svg>
+        <span><strong>Entorno académico de simulación.</strong> Connectly es una red social ficticia: no escribas datos reales.</span>
+        <a href="/about.html">Acerca del laboratorio</a>
+      </div>
+    </div>
+
+    <main class="split">
+      <!-- Columna izquierda: identidad propia de Connectly (sin fotos ni marcas de terceros). -->
+      <section class="split__hero" aria-hidden="true">
+        <img class="split__logo" src="/assets/logo.svg" alt="" width="72" height="72" />
+        <p class="split__headline">
+          Comparte tu día a día<br />
+          con <span class="split__highlight">tu gente favorita</span>.
+        </p>
+      </section>
+
+      <!-- Columna derecha: acceso de DEMOSTRACIÓN. -->
+      <section class="split__auth" aria-labelledby="auth-title">
+        <div class="login">
+          <div class="login__brand-mobile" aria-hidden="true">
+            <img src="/assets/logo.svg" alt="" width="56" height="56" />
+          </div>
+
+          <h1 id="auth-title" class="login__title">Iniciar sesión en Connectly</h1>
+
+          <!--
+            Formulario de DEMOSTRACIÓN:
+            - No es un elemento "form": no se puede enviar (y la CSP lo bloquea con form-action 'none').
+            - Los campos son de solo lectura, sin atributo "name" y con autocompletado desactivado.
+            - El JavaScript nunca lee su valor.
+          -->
+          <div class="login__form" role="group" aria-label="Formulario de demostración (no funcional)">
+            <label class="ifield">
+              <input class="ifield__input" type="text" readonly tabindex="0" autocomplete="off"
+                     spellcheck="false" placeholder=" " aria-describedby="field-hint" data-demo-field />
+              <span class="ifield__label">Número de celular, nombre de usuario o correo electrónico</span>
+            </label>
+
+            <label class="ifield">
+              <input class="ifield__input" type="text" readonly tabindex="0" autocomplete="off"
+                     spellcheck="false" placeholder=" " aria-describedby="field-hint" data-demo-field />
+              <span class="ifield__label">Contraseña</span>
+            </label>
+
+            <p class="login__hint" id="field-hint" hidden>
+              Campos de demostración: no se puede escribir en ellos y nada se envía ni se guarda.
+            </p>
+
+            <button type="button" class="pill pill--primary" id="btn-login">Iniciar sesión</button>
+          </div>
+
+          <button type="button" class="login__forgot" id="btn-help">¿Olvidaste tu contraseña?</button>
+
+          <div class="login__bottom">
+            <button type="button" class="pill pill--muted" id="btn-report">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 22V4" /><path d="M4 4h12l-2 4 2 4H4" />
+              </svg>
+              Reportar página sospechosa
+            </button>
+            <a class="pill pill--outline" href="#registro" id="link-signup">Crear cuenta nueva</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="split-footer">
+      <nav aria-label="Pie de página">
+        <a href="/about.html" data-track-link>Acerca del proyecto</a>
+        <a href="/education.html" id="link-security">Consejos de seguridad</a>
+        <a href="#privacidad" data-track-link data-fake-link>Privacidad</a>
+        <a href="#condiciones" data-track-link data-fake-link>Condiciones</a>
+        <a href="#ayuda" data-track-link data-fake-link>Ayuda</a>
+      </nav>
+      <p>Connectly es una marca ficticia creada para un laboratorio académico de concientización · © 2026</p>
+    </footer>
+
+    <!-- Diálogo: ayuda -->
+    <dialog class="dialog" id="dialog-help" aria-labelledby="help-title">
+      <div class="dialog__body">
+        <div class="dialog__icon dialog__icon--info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14" /><path d="M12 17.5h.01" />
+          </svg>
+        </div>
+        <h2 id="help-title">¿Problemas para entrar?</h2>
+        <p>Antes de escribir tus datos en cualquier página de inicio de sesión, comprueba:</p>
+        <ul class="checklist">
+          <li>Que la dirección del navegador sea el dominio oficial del servicio.</li>
+          <li>Que hayas llegado escribiendo tú la dirección o desde un marcador, no desde un enlace recibido.</li>
+          <li>Que nadie te esté apurando con amenazas de bloqueo o premios.</li>
+          <li>Que tu gestor de contraseñas reconozca el sitio y ofrezca autocompletar.</li>
+        </ul>
+        <p>Si algo no cuadra, cierra la página y entra por el camino de siempre.</p>
+        <div class="dialog__actions">
+          <a class="btn btn--primary" id="help-learn" href="/education.html">Ver guía de seguridad</a>
+          <button type="button" class="btn btn--ghost" data-close>Cerrar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Diálogo: revelación tras el intento de acceso -->
+    <dialog class="dialog" id="dialog-reveal" aria-labelledby="reveal-title">
+      <div class="dialog__body">
+        <div class="dialog__icon dialog__icon--warn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3 2 20h20L12 3Z" /><path d="M12 10v4" /><path d="M12 17h.01" />
+          </svg>
+        </div>
+        <h2 id="reveal-title">Esto era una simulación de phishing</h2>
+        <p>
+          Pulsaste <strong>Entrar</strong> en una página a la que llegaste por un enlace. En un ataque real,
+          ese clic habría enviado tu usuario y contraseña a alguien que se hace pasar por el servicio.
+        </p>
+        <p>Tranquilidad: aquí no se leyó, envió ni guardó ningún dato. Solo se contó un intento anónimo.</p>
+        <div class="dialog__actions">
+          <a class="btn btn--gradient" id="reveal-learn" href="/education.html">Aprender a detectarlo</a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Diálogo: reporte de página -->
+    <dialog class="dialog" id="dialog-report" aria-labelledby="report-title">
+      <div class="dialog__body">
+        <div class="dialog__icon dialog__icon--success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <h2 id="report-title">¡Bien visto! Reportar es la decisión correcta</h2>
+        <p>
+          Esta página era una simulación. Desconfiar y reportar una página de acceso sospechosa
+          protege tu cuenta y la de tus compañeros.
+        </p>
+        <div class="dialog__actions">
+          <a class="btn btn--gradient" id="report-learn" href="/education.html">Ver qué señales había</a>
+          <button type="button" class="btn btn--ghost" data-close>Seguir explorando</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

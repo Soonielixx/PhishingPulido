@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Información del proyecto Connectly – Phishing Awareness Lab." />
+    <title>Acerca del proyecto · Connectly Lab</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="/">
+          <img src="/assets/logo.svg" alt="" width="34" height="34" />
+          Connectly <span class="brand__tag">Lab</span>
+        </a>
+        <nav aria-label="Principal">
+          <a href="/">Inicio</a>
+          <a href="/education.html">Educación</a>
+          <a href="/dashboard.html">Dashboard</a>
+          <a href="/about.html" aria-current="page">Acerca de</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-header">
+        <h1>Acerca del proyecto</h1>
+        <p>
+          Connectly – Phishing Awareness Lab es una plataforma educativa que simula la pantalla de acceso
+          de una red social ficticia para enseñar a reconocer páginas fraudulentas en un entorno
+          controlado, local y sin riesgo para los participantes.
+        </p>
+      </section>
+
+      <div class="content-grid">
+        <article class="card content-card">
+          <h2>Objetivos académicos</h2>
+          <ul>
+            <li>Demostrar cómo funcionan las técnicas de ingeniería social.</li>
+            <li>Identificar los elementos sospechosos de una página de acceso.</li>
+            <li>Practicar la verificación de dominios y enlaces.</li>
+            <li>Fomentar el hábito de reportar en lugar de interactuar.</li>
+            <li>Medir de forma anónima la respuesta de un grupo.</li>
+          </ul>
+        </article>
+
+        <article class="card content-card">
+          <h2>Principios éticos</h2>
+          <ul>
+            <li>Marca, logotipo e ilustraciones originales y ficticios.</li>
+            <li>Aviso de entorno académico visible en todo momento.</li>
+            <li>Campos de demostración de solo lectura: nunca se leen ni se envían.</li>
+            <li>Sin autenticación real, cookies de sesión ni rastreo.</li>
+            <li>Servidor accesible solo desde <code>127.0.0.1</code>.</li>
+          </ul>
+        </article>
+
+        <article class="card content-card content-card--wide">
+          <h2>Qué se registra y qué no</h2>
+          <p>Cada evento guarda únicamente cuatro columnas: <code>id</code>, <code>event_type</code>, <code>campaign_id</code> y <code>created_at</code>.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Evento</th><th>Cuándo ocurre</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>page_view</code></td><td>Se abre la simulación.</td></tr>
+                <tr><td><code>form_interaction</code></td><td>Se enfoca o pulsa un campo de demostración (una vez por visita).</td></tr>
+                <tr><td><code>login_attempt</code></td><td>Se pulsa «Entrar» (una vez por visita).</td></tr>
+                <tr><td><code>help_click</code></td><td>Se abre la ayuda.</td></tr>
+                <tr><td><code>report_click</code></td><td>Se pulsa «Reportar página sospechosa».</td></tr>
+                <tr><td><code>link_click</code></td><td>Se pulsa un enlace de registro o del pie de página.</td></tr>
+                <tr><td><code>education_view</code></td><td>Se abre la página educativa.</td></tr>
+                <tr><td><code>quiz_completed</code></td><td>Se termina el cuestionario de la página educativa.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Dato</th><th>¿Se guarda?</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tipo de evento, campaña y fecha</td><td><span class="pill pill--yes">Sí</span></td></tr>
+                <tr><td>Contenido de los campos (usuario, contraseña)</td><td><span class="pill pill--no">Nunca</span></td></tr>
+                <tr><td>Dirección IP, navegador o dispositivo</td><td><span class="pill pill--no">Nunca</span></td></tr>
+                <tr><td>Cookies, tokens o identificadores personales</td><td><span class="pill pill--no">Nunca</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card content-card">
+          <h2>Medidas de seguridad</h2>
+          <ul>
+            <li>Servidor ligado a <code>127.0.0.1</code> y verificación de la cabecera Host.</li>
+            <li>Helmet con CSP estricta: solo recursos propios, sin scripts en línea.</li>
+            <li>Límite de peticiones por minuto en la API.</li>
+            <li>Lista blanca de eventos y rechazo de propiedades adicionales.</li>
+            <li>Consultas SQL preparadas con better-sqlite3.</li>
+          </ul>
+        </article>
+
+        <article class="card content-card">
+          <h2>Tecnologías</h2>
+          <ul>
+            <li>HTML5, CSS3 (Flexbox y Grid) y JavaScript vanilla.</li>
+            <li>Node.js + Express 5 (API REST).</li>
+            <li>SQLite con better-sqlite3.</li>
+            <li>Helmet y express-rate-limit.</li>
+            <li>Chart.js servido localmente.</li>
+          </ul>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Connectly – Phishing Awareness Lab · Proyecto académico · Marca ficticia · Solo 127.0.0.1</p>
+    </footer>
+  </body>
+</html>

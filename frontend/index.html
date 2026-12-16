@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Portal del laboratorio académico Connectly de concientización sobre phishing." />
+    <title>Connectly – Phishing Awareness Lab</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script src="/js/tracker.js" defer></script>
+    <script src="/js/portal.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="/">
+          <img src="/assets/logo.svg" alt="" width="34" height="34" />
+          Connectly <span class="brand__tag">Lab</span>
+        </a>
+        <nav aria-label="Principal">
+          <a href="/" aria-current="page">Inicio</a>
+          <a href="/education.html">Educación</a>
+          <a href="/dashboard.html">Dashboard</a>
+          <a href="/about.html">Acerca de</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="hero__eyebrow">Laboratorio académico · solo equipo local</span>
+        <h1>Aprende a reconocer el <span>phishing</span> antes de que te reconozca a ti</h1>
+        <p>
+          Connectly es una red social ficticia que simula una página de inicio de sesión.
+          Sirve para practicar, en un entorno controlado, cómo se detecta una página fraudulenta.
+          No se recopilan contraseñas ni datos personales: solo eventos anónimos.
+        </p>
+      </section>
+
+      <section class="portal-grid" aria-label="Módulos del laboratorio">
+        <article class="card portal-card">
+          <div class="portal-card__icon portal-card__icon--warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 3l14 9-14 9V3Z" />
+            </svg>
+          </div>
+          <h2>Iniciar simulación</h2>
+          <div class="campaign-builder">
+            <label for="campaign-input">Identificador de campaña o grupo</label>
+            <input id="campaign-input" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+                   maxlength="32" value="demo" aria-describedby="campaign-help" />
+            <small id="campaign-help">Minúsculas, números y guiones. Ej.: grupo-a</small>
+          </div>
+          <p>Abre la pantalla de Connectly que verán los participantes.</p>
+          <a class="btn btn--gradient" id="start-simulation" href="/simulation.html?campaign=demo">Abrir simulación</a>
+        </article>
+
+        <article class="card portal-card">
+          <div class="portal-card__icon portal-card__icon--teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <h2>Página educativa</h2>
+          <p>Qué es el phishing, cómo verificar dominios y enlaces, y un cuestionario práctico.</p>
+          <a class="btn btn--ghost" href="/education.html">Ver contenido</a>
+        </article>
+
+        <article class="card portal-card">
+          <div class="portal-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 20V10" /><path d="M10 20V4" /><path d="M16 20v-7" /><path d="M22 20H2" />
+            </svg>
+          </div>
+          <h2>Dashboard</h2>
+          <p>Visitas, intentos, reportes y porcentajes de interacción en tiempo real. Datos anónimos.</p>
+          <a class="btn btn--ghost" href="/dashboard.html">Abrir panel</a>
+        </article>
+
+        <article class="card portal-card">
+          <div class="portal-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><path d="M12 7.5h.01" />
+            </svg>
+          </div>
+          <h2>Acerca del proyecto</h2>
+          <p>Objetivos académicos, qué se registra y qué no, y medidas de seguridad.</p>
+          <a class="btn btn--ghost" href="/about.html">Leer más</a>
+        </article>
+      </section>
+
+      <section class="card steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">Cómo usarlo en clase</h2>
+        <ol>
+          <li><strong>Elige una campaña</strong>Usa un identificador por grupo (p. ej. <code>grupo-a</code>) para comparar resultados.</li>
+          <li><strong>Abre la simulación</strong>Los participantes interactúan con Connectly en este mismo equipo.</li>
+          <li><strong>Revela y explica</strong>Tras pulsar «Entrar» o «Reportar», cada participante pasa a la página educativa.</li>
+          <li><strong>Analiza el dashboard</strong>Comenta en grupo los porcentajes de intento frente a reporte.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Connectly – Phishing Awareness Lab · Proyecto académico · Marca ficticia · Solo 127.0.0.1</p>
+    </footer>
+  </body>
+</html>

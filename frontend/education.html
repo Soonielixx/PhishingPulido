@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Guía educativa para identificar y evitar el phishing." />
+    <title>Cómo reconocer el phishing · Connectly Lab</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/education.css" />
+    <script src="/js/tracker.js" defer></script>
+    <script src="/js/education.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="/">
+          <img src="/assets/logo.svg" alt="" width="34" height="34" />
+          Connectly <span class="brand__tag">Lab</span>
+        </a>
+        <nav aria-label="Secciones">
+          <a href="#que-es">Qué es</a>
+          <a href="#ingenieria-social">Ingeniería social</a>
+          <a href="#dominios">Dominios</a>
+          <a href="#enlaces">Enlaces</a>
+          <a href="#proteccion">Protección</a>
+          <a href="#cuestionario">Cuestionario</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Encabezado personalizado según cómo se llegó (lo rellena education.js) -->
+      <section class="edu-hero" id="edu-hero">
+        <div class="container">
+          <span class="edu-hero__badge" id="hero-badge">Guía de seguridad</span>
+          <h1 id="hero-title">Cómo reconocer una página de phishing</h1>
+          <p id="hero-text">
+            Aprende a detectar las señales de una página fraudulenta antes de escribir tus datos.
+          </p>
+        </div>
+      </section>
+
+      <div class="container edu-content">
+        <!-- Señales presentes en la simulación -->
+        <section class="edu-section card" aria-labelledby="signals-title">
+          <h2 id="signals-title">Las pistas que tenía la simulación de Connectly</h2>
+          <div class="signal-grid">
+            <div class="signal"><span class="signal__n">1</span><div><strong>Dominio que no era el oficial</strong><p>La barra de direcciones mostraba <code>127.0.0.1</code>, no el dominio del servicio.</p></div></div>
+            <div class="signal"><span class="signal__n">2</span><div><strong>Llegaste por un enlace</strong><p>No escribiste tú la dirección ni usaste un marcador: alguien te la facilitó.</p></div></div>
+            <div class="signal"><span class="signal__n">3</span><div><strong>Conexión sin cifrar</strong><p>La dirección empezaba con <code>http://</code>. Un servicio real usa siempre <code>https://</code>.</p></div></div>
+            <div class="signal"><span class="signal__n">4</span><div><strong>Enlaces que no llevan a ninguna parte</strong><p>«Únete», «Privacidad» o «Condiciones» no funcionaban: típico de una copia rápida.</p></div></div>
+            <div class="signal"><span class="signal__n">5</span><div><strong>Gestor de contraseñas en silencio</strong><p>Tu gestor no ofreció autocompletar porque no reconocía el sitio.</p></div></div>
+            <div class="signal"><span class="signal__n">6</span><div><strong>Aviso del laboratorio</strong><p>Esta pista solo existe aquí: una página real de phishing nunca te avisará.</p></div></div>
+          </div>
+        </section>
+
+        <!-- 1. Qué es -->
+        <section class="edu-section" id="que-es" aria-labelledby="que-es-title">
+          <h2 id="que-es-title"><span class="edu-num">01</span> ¿Qué es el phishing?</h2>
+          <div class="two-col">
+            <p>
+              El <strong>phishing</strong> es un engaño en el que alguien se hace pasar por un servicio o persona de
+              confianza (una red social, un banco, tu escuela o tu empresa) para que entregues información:
+              contraseñas, códigos de verificación o datos de pago.
+            </p>
+            <p>
+              Suele empezar con un mensaje (correo, SMS, mensaje directo) que lleva a una página copiada.
+              Si escribes tus datos, llegan al atacante, que puede entrar en tu cuenta, suplantarte y
+              engañar a tus contactos.
+            </p>
+          </div>
+          <div class="flow" aria-label="Fases típicas de un ataque">
+            <div class="flow__step"><strong>Cebo</strong><span>Mensaje con urgencia o premio</span></div>
+            <div class="flow__step"><strong>Anzuelo</strong><span>Enlace a página falsa</span></div>
+            <div class="flow__step"><strong>Captura</strong><span>Formulario que roba datos</span></div>
+            <div class="flow__step"><strong>Abuso</strong><span>Acceso a la cuenta</span></div>
+          </div>
+        </section>
+
+        <!-- 2. Ingeniería social -->
+        <section class="edu-section" id="ingenieria-social" aria-labelledby="is-title">
+          <h2 id="is-title"><span class="edu-num">02</span> Cómo funcionan las técnicas de ingeniería social</h2>
+          <p class="lead">La ingeniería social no ataca al ordenador: ataca a las emociones y a los hábitos de las personas.</p>
+          <div class="tactic-grid">
+            <article class="tactic"><h3>Urgencia</h3><p>«Tu cuenta se bloqueará en 24 horas». Las prisas impiden pensar.</p></article>
+            <article class="tactic"><h3>Autoridad</h3><p>Se hace pasar por soporte técnico, un profesor o un directivo.</p></article>
+            <article class="tactic"><h3>Miedo</h3><p>«Detectamos un acceso sospechoso». Te empuja a «arreglarlo» ya.</p></article>
+            <article class="tactic"><h3>Recompensa</h3><p>Sorteos, verificación gratis o seguidores a cambio de iniciar sesión.</p></article>
+            <article class="tactic"><h3>Curiosidad</h3><p>«Mira quién visitó tu perfil» o «¿eres tú en esta foto?».</p></article>
+            <article class="tactic"><h3>Confianza</h3><p>El mensaje parece venir de un amigo cuya cuenta ya fue robada.</p></article>
+          </div>
+        </section>
+
+        <!-- 3. Páginas sospechosas -->
+        <section class="edu-section" id="paginas" aria-labelledby="pag-title">
+          <h2 id="pag-title"><span class="edu-num">03</span> Cómo identificar páginas sospechosas</h2>
+          <div class="two-col two-col--center">
+            <figure class="browser-mock" aria-label="Ejemplo ficticio de página sospechosa">
+              <div class="browser-mock__bar">
+                <span class="browser-mock__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-mock__url"><span class="flag-marker">1</span>http://connectly.example.account-check.xyz/login</span>
+              </div>
+              <div class="browser-mock__page">
+                <div class="mock-logo"><span class="flag-marker">2</span>C0nnectly</div>
+                <div class="mock-alert"><span class="flag-marker">3</span>⚠ Tu cuenta será suspendida hoy</div>
+                <div class="mock-field"></div>
+                <div class="mock-field"></div>
+                <div class="mock-field mock-field--code"><span class="flag-marker">4</span>Código de verificación SMS</div>
+                <div class="mock-btn">Verificar ahora</div>
+              </div>
+              <figcaption>Ejemplo ficticio con dominios reservados <code>.example</code>.</figcaption>
+            </figure>
+            <ol class="flag-list">
+              <li><strong>Dominio extraño y sin HTTPS.</strong> El dominio real es <code>account-check.xyz</code>; «connectly.example» es solo un subdominio decorativo.</li>
+              <li><strong>Marca mal escrita.</strong> Un cero en lugar de una «o», logotipos pixelados o colores ligeramente distintos.</li>
+              <li><strong>Urgencia y amenazas.</strong> Avisos que te presionan a actuar ya.</li>
+              <li><strong>Pide más de lo normal.</strong> Códigos SMS, datos de tarjeta o la contraseña dos veces.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 4. Dominios -->
+        <section class="edu-section" id="dominios" aria-labelledby="dom-title">
+          <h2 id="dom-title"><span class="edu-num">04</span> Por qué y cómo verificar dominios</h2>
+          <p class="lead">
+            El dominio es lo único que un atacante no puede copiar. Léelo <strong>de derecha a izquierda</strong>
+            a partir de la primera barra <code>/</code>: lo que importa es lo que está justo antes de la extensión
+            (<code>.com</code>, <code>.mx</code>, <code>.example</code>…).
+          </p>
+          <div class="table-wrap">
+            <table class="data-table domain-table">
+              <thead><tr><th>Dirección (ficticia)</th><th>Veredicto</th><th>Por qué</th></tr></thead>
+              <tbody>
+                <tr><td><code>https://connectly.example/login</code></td><td><span class="pill pill--yes">Legítima</span></td><td>El dominio es exactamente <code>connectly.example</code>.</td></tr>
+                <tr><td><code>https://connectly.example.account-check.xyz</code></td><td><span class="pill pill--no">Fraude</span></td><td>El dominio real es <code>account-check.xyz</code>; lo anterior es un subdominio.</td></tr>
+                <tr><td><code>https://c0nnectly.example</code></td><td><span class="pill pill--no">Fraude</span></td><td>Typosquatting: un cero sustituye a la «o».</td></tr>
+                <tr><td><code>https://connectIy.example</code></td><td><span class="pill pill--no">Fraude</span></td><td>Una «I» mayúscula imita a la «l» minúscula.</td></tr>
+                <tr><td><code>https://connectly-soporte.example</code></td><td><span class="pill pill--no">Fraude</span></td><td>Añadir palabras crea un dominio diferente.</td></tr>
+                <tr><td><code>http://203.0.113.45/connectly</code></td><td><span class="pill pill--no">Fraude</span></td><td>Una dirección IP en lugar de un nombre, y sin HTTPS.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            <strong>El candado no garantiza nada.</strong> HTTPS solo indica que la conexión está cifrada,
+            no que el sitio sea quien dice ser. Las páginas de phishing también pueden tener candado.
+          </p>
+        </section>
+
+        <!-- 5. Enlaces y mensajes -->
+        <section class="edu-section" id="enlaces" aria-labelledby="enl-title">
+          <h2 id="enl-title"><span class="edu-num">05</span> Cómo identificar mensajes y enlaces fraudulentos</h2>
+          <div class="two-col two-col--center">
+            <figure class="message-mock" aria-label="Ejemplo ficticio de mensaje fraudulento">
+              <div class="message-mock__head">
+                <span class="avatar">SC</span>
+                <div><strong>Soporte_Connectly_Oficial ✔</strong><small>Mensaje directo · ahora</small></div>
+              </div>
+              <div class="message-mock__bubble">
+                Hola. Detectamos actividad inusual en tu cuenta y <mark>será desactivada en 2 horas</mark>.
+                Para evitarlo confirma tus datos aquí: <span class="fake-link">connectly-verify.example/s/8XkQ</span>
+              </div>
+              <figcaption>Mensaje ficticio para el laboratorio.</figcaption>
+            </figure>
+            <ul class="checklist checklist--spaced">
+              <li><strong>Remitente imitado:</strong> un nombre con «Oficial» o una insignia dibujada como texto no prueban nada.</li>
+              <li><strong>Urgencia artificial:</strong> plazos de horas para que no consultes a nadie.</li>
+              <li><strong>Enlace disfrazado:</strong> en ordenador, pasa el cursor por encima para ver el destino real. En el móvil, mantenlo pulsado.</li>
+              <li><strong>Acortadores y dominios parecidos:</strong> ocultan o imitan el destino.</li>
+              <li><strong>Los servicios reales no piden contraseñas ni códigos</strong> por mensaje.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 6. Protección -->
+        <section class="edu-section" id="proteccion" aria-labelledby="pro-title">
+          <h2 id="pro-title"><span class="edu-num">06</span> Cómo proteger tus cuentas</h2>
+          <div class="tactic-grid">
+            <article class="tactic tactic--good"><h3>Verificación en dos pasos</h3><p>Actívala en todas tus cuentas. Mejor con app autenticadora o llave de seguridad que por SMS.</p></article>
+            <article class="tactic tactic--good"><h3>Gestor de contraseñas</h3><p>Crea claves únicas y solo autocompleta en el dominio correcto: es un detector de phishing.</p></article>
+            <article class="tactic tactic--good"><h3>Contraseñas únicas</h3><p>Si una se filtra, el resto de tus cuentas sigue a salvo.</p></article>
+            <article class="tactic tactic--good"><h3>Entra siempre por tu camino</h3><p>Usa la app oficial o un marcador, nunca el enlace de un mensaje.</p></article>
+            <article class="tactic tactic--good"><h3>Revisa tus sesiones</h3><p>Consulta los dispositivos conectados y cierra los que no reconozcas.</p></article>
+            <article class="tactic tactic--good"><h3>Actualiza</h3><p>Mantén al día el sistema, el navegador y las apps.</p></article>
+          </div>
+        </section>
+
+        <!-- 7. Qué hacer -->
+        <section class="edu-section" id="que-hacer" aria-labelledby="qh-title">
+          <h2 id="qh-title"><span class="edu-num">07</span> Qué hacer si detectas un intento de phishing</h2>
+          <div class="two-col">
+            <div class="card action-card">
+              <h3>Si todavía no escribiste nada</h3>
+              <ol>
+                <li>No pulses enlaces ni descargues archivos.</li>
+                <li>Cierra la página o el mensaje.</li>
+                <li>Repórtalo en la plataforma y a tu área de TI o docente.</li>
+                <li>Avisa a quien pueda haber recibido lo mismo.</li>
+              </ol>
+            </div>
+            <div class="card action-card action-card--alert">
+              <h3>Si ya escribiste tus datos</h3>
+              <ol>
+                <li>Cambia la contraseña de inmediato desde la app o web oficial.</li>
+                <li>Cámbiala también en cualquier sitio donde la repetías.</li>
+                <li>Activa la verificación en dos pasos y cierra las demás sesiones.</li>
+                <li>Revisa la actividad reciente y avisa a tus contactos.</li>
+                <li>Si había datos bancarios, contacta a tu banco.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Cuestionario -->
+        <section class="edu-section card quiz" id="cuestionario" aria-labelledby="quiz-title">
+          <h2 id="quiz-title"><span class="edu-num">08</span> Pon a prueba lo aprendido</h2>
+          <p>¿Legítimo o sospechoso? Todos los casos son ficticios.</p>
+          <div class="quiz__progress" aria-hidden="true"><span id="quiz-bar"></span></div>
+          <p class="quiz__counter" id="quiz-counter"></p>
+          <div class="quiz__card" id="quiz-card" aria-live="polite">
+            <p class="quiz__scenario" id="quiz-scenario"></p>
+            <div class="quiz__options">
+              <button type="button" class="btn btn--ghost" data-answer="legit">Legítimo</button>
+              <button type="button" class="btn btn--ghost" data-answer="phish">Sospechoso</button>
+            </div>
+            <p class="quiz__feedback" id="quiz-feedback" hidden></p>
+            <button type="button" class="btn btn--primary" id="quiz-next" hidden>Siguiente</button>
+          </div>
+          <div class="quiz__result" id="quiz-result" hidden>
+            <p class="quiz__score" id="quiz-score"></p>
+            <p id="quiz-message"></p>
+            <button type="button" class="btn btn--ghost" id="quiz-restart">Repetir cuestionario</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Pie de página">
+        <a href="/">Portal del laboratorio</a>
+        <a href="/about.html">Acerca del proyecto</a>
+      </nav>
+      <p>Connectly – Phishing Awareness Lab · Todos los ejemplos son ficticios.</p>
+    </footer>
+  </body>
+</html>

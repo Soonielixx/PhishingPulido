@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reporte del proyecto · Connectly – Phishing Awareness Lab</title>
+    <style>
+      :root {
+        --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --soft: #f8fafc;
+        --brand: #4f46e5; --brand2: #0ea5a4; --warn: #b45309; --warnbg: #fffbeb;
+        --danger: #dc2626; --dangerbg: #fef2f2; --ok: #047857; --okbg: #ecfdf5;
+        --font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: var(--font); color: var(--ink); background: #eef2f6; line-height: 1.6; }
+      .sheet { max-width: 820px; margin: 24px auto; background: #fff; padding: 56px 64px; box-shadow: 0 10px 40px rgba(15,23,42,.1); }
+      .cover { border-bottom: 3px solid var(--brand); padding-bottom: 24px; margin-bottom: 8px; }
+      .cover .kicker { color: var(--brand); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+      .cover h1 { font-size: 34px; letter-spacing: -.02em; margin: 8px 0 6px; }
+      .cover .sub { color: var(--muted); font-size: 17px; }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+      .meta b { color: var(--ink); }
+      h2 { font-size: 21px; margin: 34px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); letter-spacing: -.01em; }
+      h2 .n { color: var(--brand2); font-weight: 800; margin-right: 8px; }
+      h3 { font-size: 16px; margin: 18px 0 6px; }
+      p { margin: 8px 0; }
+      ul, ol { margin: 8px 0; padding-left: 22px; }
+      li { margin: 4px 0; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #eef2ff; color: #4338ca; padding: .05em .35em; border-radius: 5px; font-size: .9em; }
+      table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+      th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+      th { background: var(--soft); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+      .toc { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 24px; margin: 20px 0; }
+      .toc ol { columns: 2; margin: 0; }
+      .toc a { color: var(--brand); text-decoration: none; }
+      .toc a:hover { text-decoration: underline; }
+      .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+      .crit { background: var(--dangerbg); color: var(--danger); }
+      .high { background: var(--warnbg); color: var(--warn); }
+      .med { background: #eff6ff; color: #1d4ed8; }
+      .ok { background: var(--okbg); color: var(--ok); }
+      .callout { border-left: 4px solid var(--brand2); background: #ecfeff; padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; font-size: 14px; }
+      .matrix td, .matrix th { text-align: center; }
+      .m1 { background: #ecfdf5; } .m2 { background: #fef9c3; } .m3 { background: #ffedd5; } .m4 { background: #fee2e2; }
+      footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--muted); font-size: 13px; text-align: center; }
+      @media print {
+        body { background: #fff; } .sheet { box-shadow: none; margin: 0; max-width: none; padding: 0 12mm; }
+        h2 { break-after: avoid; } table, .callout, .toc { break-inside: avoid; }
+        a { color: var(--ink); text-decoration: none; }
+      }
+      @media (max-width: 680px) { .sheet { padding: 28px 22px; } .toc ol { columns: 1; } }
+    </style>
+  </head>
+  <body>
+    <article class="sheet">
+      <header class="cover">
+        <div class="kicker">Reporte técnico del proyecto</div>
+        <h1>Connectly – Phishing Awareness Lab</h1>
+        <div class="sub">Diseño, implementación, análisis de riesgos y mitigación de una simulación educativa de phishing en entorno controlado.</div>
+        <div class="meta">
+          <span><b>Tipo:</b> Laboratorio académico de ciberseguridad</span>
+          <span><b>Ejecución:</b> Local (127.0.0.1), sin Internet</span>
+          <span><b>Stack:</b> Node.js · Express · SQLite · JS Vanilla</span>
+        </div>
+      </header>
+
+      <nav class="toc">
+        <strong>Contenido</strong>
+        <ol>
+          <li><a href="#resumen">Resumen ejecutivo</a></li>
+          <li><a href="#objetivos">Objetivos</a></li>
+          <li><a href="#arquitectura">Arquitectura y diseño</a></li>
+          <li><a href="#datos">Modelo de datos</a></li>
+          <li><a href="#impl">Implementación y simulación</a></li>
+          <li><a href="#etica">Ética y seguridad</a></li>
+          <li><a href="#riesgos">Análisis de riesgos</a></li>
+          <li><a href="#mitigacion">Propuesta de mitigación</a></li>
+          <li><a href="#pruebas">Pruebas y resultados</a></li>
+          <li><a href="#conclusion">Conclusiones</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="resumen"><span class="n">1</span>Resumen ejecutivo</h2>
+      <p>Connectly es una plataforma web educativa que <b>simula</b> la pantalla de inicio de sesión de una red social ficticia para enseñar a reconocer páginas de phishing. El sistema registra, de forma <b>anónima y sintética</b>, cómo interactúa un grupo de participantes y los redirige a material formativo.</p>
+      <p>El diseño prioriza la seguridad y la ética: es técnicamente incapaz de capturar credenciales o datos personales, y se ejecuta aislado en <code>127.0.0.1</code>. El proyecto incluye la aplicación funcional, documentación técnica, análisis de riesgos, una estrategia de mitigación multicapa y materiales de concientización.</p>
+
+      <h2 id="objetivos"><span class="n">2</span>Objetivos</h2>
+      <ul>
+        <li>Comprender el funcionamiento de la ingeniería social y la vulnerabilidad del factor humano.</li>
+        <li>Simular la estructura de una página de phishing y el registro de la interacción, sin recolección de credenciales.</li>
+        <li>Enseñar a identificar señales de alerta y a verificar la legitimidad de un sitio.</li>
+        <li>Proponer medidas de mitigación técnicas y organizativas.</li>
+        <li>Medir, de forma anónima y agregada, la respuesta de un grupo.</li>
+      </ul>
+
+      <h2 id="arquitectura"><span class="n">3</span>Arquitectura y diseño</h2>
+      <p>Arquitectura por capas con separación de responsabilidades: <b>ruta → controlador → servicio → repositorio → base de datos</b>. El frontend es HTML/CSS/JS vanilla; el backend, una API REST en Express; la persistencia, SQLite.</p>
+      <div class="callout">El servidor escucha exclusivamente en <code>127.0.0.1</code> y el host no es configurable en producción, de modo que el laboratorio no puede exponerse a la red por accidente.</div>
+      <p>Justificación tecnológica resumida (detalle en <code>docs/architecture.md</code>):</p>
+      <table>
+        <thead><tr><th>Tecnología</th><th>Motivo de selección</th></tr></thead>
+        <tbody>
+          <tr><td>HTML/CSS/JS vanilla</td><td>Sin frameworks (requisito); frontend transparente y auditable.</td></tr>
+          <tr><td>Node.js + Express 5</td><td>API ligera, control preciso de seguridad y rutas.</td></tr>
+          <tr><td>SQLite + better-sqlite3</td><td>Base en un archivo, sin servidor, consultas preparadas síncronas.</td></tr>
+          <tr><td>Helmet + rate-limit</td><td>Cabeceras de seguridad y control de abuso con poco código.</td></tr>
+          <tr><td>Chart.js (local)</td><td>Gráficas sin CDN, respetando "sin conexiones externas".</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="datos"><span class="n">4</span>Modelo de datos</h2>
+      <p>Tres tablas relacionadas por claves foráneas. <code>events</code> es la tabla de hechos; <code>campaigns</code> y <code>event_types</code> son catálogos.</p>
+      <table>
+        <thead><tr><th>Tabla</th><th>Columnas</th><th>Notas</th></tr></thead>
+        <tbody>
+          <tr><td><code>campaigns</code></td><td>id, campaign_name, description, created_at</td><td>Grupos del laboratorio</td></tr>
+          <tr><td><code>event_types</code></td><td>id, name, description</td><td>Lista blanca a nivel de datos</td></tr>
+          <tr><td><code>events</code></td><td>id, campaign_id (FK), event_type (FK), event_status, created_at</td><td>Solo datos anónimos</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><b>Privacy by design:</b> no existe ninguna tabla ni columna para usuarios, contraseñas, sesiones, cookies o direcciones IP.</div>
+
+      <h2 id="impl"><span class="n">5</span>Implementación y simulación</h2>
+      <p>El recorrido del participante es: visita → interacción con el formulario → «Entrar» o «Reportar» → revelación educativa → página de concientización con cuestionario. Cada paso genera un evento anónimo (<code>page_view</code>, <code>form_interaction</code>, <code>login_attempt</code>, <code>report_click</code>, <code>education_view</code>, <code>quiz_completed</code>…).</p>
+      <h3>Garantía de no captura de credenciales</h3>
+      <p>La pantalla de simulación <b>no contiene un <code>&lt;form&gt;</code></b>. Los campos son de solo lectura, sin atributo <code>name</code>, con escritura y pegado bloqueados, y el JavaScript <b>nunca accede a su valor</b>. Se registra la <i>intención</i> (el clic), no el contenido.</p>
+      <h3>API REST</h3>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Función</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /api/health</code></td><td>Estado del servidor y de la base de datos.</td></tr>
+          <tr><td><code>POST /api/events</code></td><td>Registra un evento validado contra la lista blanca.</td></tr>
+          <tr><td><code>GET /api/events</code></td><td>Listado paginado y anónimo de eventos.</td></tr>
+          <tr><td><code>GET /api/stats</code></td><td>Estadísticas agregadas, con filtro y desglose por campaña.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="etica"><span class="n">6</span>Ética y seguridad</h2>
+      <ul>
+        <li>Servidor solo en <code>127.0.0.1</code> con verificación de la cabecera <code>Host</code> (anti DNS rebinding).</li>
+        <li>Helmet con CSP estricta (<code>default-src 'self'</code>, sin <code>unsafe-inline</code>, <code>form-action 'none'</code>).</li>
+        <li>Validación con lista blanca y rechazo de propiedades adicionales (p. ej. <code>password</code>).</li>
+        <li>Consultas SQL preparadas, claves foráneas y restricciones CHECK.</li>
+        <li>Rate limiting sin procesar direcciones IP.</li>
+        <li>Identidad ficticia y aviso de laboratorio visibles; sin despliegue público ni conexión a Internet.</li>
+      </ul>
+
+      <h2 id="riesgos"><span class="n">7</span>Análisis de riesgos</h2>
+      <p>Riesgo = Probabilidad × Impacto (escala 1–5). Clasificación: 1–4 bajo · 5–9 medio · 10–14 alto · 15–25 crítico.</p>
+      <table>
+        <thead><tr><th>Escenario</th><th>Prob.</th><th>Impacto</th><th>Nivel</th></tr></thead>
+        <tbody>
+          <tr><td>R1 · Robo de credenciales por login falso</td><td>4</td><td>5</td><td><span class="pill crit">20 · Crítico</span></td></tr>
+          <tr><td>R2 · Compromiso de correo corporativo (BEC)</td><td>3</td><td>5</td><td><span class="pill crit">15 · Crítico</span></td></tr>
+          <tr><td>R4 · Fuga de datos tras cuenta comprometida</td><td>3</td><td>4</td><td><span class="pill high">12 · Alto</span></td></tr>
+          <tr><td>R6 · Reutilización de contraseña</td><td>4</td><td>3</td><td><span class="pill high">12 · Alto</span></td></tr>
+          <tr><td>R7 · Daño reputacional por suplantación</td><td>3</td><td>3</td><td><span class="pill med">9 · Medio</span></td></tr>
+        </tbody>
+      </table>
+      <h3>Matriz de riesgo</h3>
+      <table class="matrix">
+        <thead><tr><th>Prob. ↓ / Impacto →</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+        <tbody>
+          <tr><th>5</th><td class="m1">5</td><td class="m2">10</td><td class="m3">15</td><td class="m4">20</td><td class="m4">25</td></tr>
+          <tr><th>4</th><td class="m1">4</td><td class="m2">8</td><td class="m3">12</td><td class="m4">16</td><td class="m4">20</td></tr>
+          <tr><th>3</th><td class="m1">3</td><td class="m2">6</td><td class="m2">9</td><td class="m3">12</td><td class="m3">15</td></tr>
+          <tr><th>2</th><td class="m1">2</td><td class="m1">4</td><td class="m2">6</td><td class="m2">8</td><td class="m2">10</td></tr>
+          <tr><th>1</th><td class="m1">1</td><td class="m1">2</td><td class="m1">3</td><td class="m1">4</td><td class="m1">5</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="mitigacion"><span class="n">8</span>Propuesta de mitigación</h2>
+      <p>Estrategia multicapa (<i>defense in depth</i>); detalle en <code>docs/security_measures.md</code>.</p>
+      <table>
+        <thead><tr><th>Capa</th><th>Controles</th><th>Qué aporta</th></tr></thead>
+        <tbody>
+          <tr><td>Correo</td><td>SPF, DKIM, DMARC</td><td>Evita la suplantación del dominio.</td></tr>
+          <tr><td>Red</td><td>DNS Filtering</td><td>Bloquea dominios maliciosos conocidos.</td></tr>
+          <tr><td>Navegador</td><td>Safe Browsing, actualizaciones</td><td>Advierte de sitios peligrosos.</td></tr>
+          <tr><td>Identidad</td><td>MFA, Passkeys</td><td>Las passkeys no funcionan en dominios falsos.</td></tr>
+          <tr><td>Persona</td><td>Formación, políticas</td><td>Entrena el reflejo de verificar y reportar.</td></tr>
+          <tr><td>Respuesta</td><td>Gestión de incidentes</td><td>Reduce el impacto de un ataque exitoso.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">Con passkeys/MFA + formación + DNS filtering, el riesgo residual de los escenarios críticos desciende a <span class="pill ok">bajo</span>.</div>
+
+      <h2 id="pruebas"><span class="n">9</span>Pruebas y resultados</h2>
+      <p>Se implementaron <b>94 pruebas automáticas</b> con el runner nativo de Node (<code>node:test</code>), todas superadas en el entorno de desarrollo (Node 22). Cubren:</p>
+      <ul>
+        <li><b>Servidor:</b> arranque solo en 127.0.0.1, creación de tablas, cierre ordenado, puerto ocupado.</li>
+        <li><b>Base de datos:</b> esquema de 3 tablas, claves foráneas, borrado en cascada, consultas preparadas ante inyección.</li>
+        <li><b>API:</b> aceptación de los 8 eventos, rechazo de credenciales y propiedades extra, paginación de <code>GET /api/events</code>, estadísticas por campaña.</li>
+        <li><b>Seguridad:</b> CSP y cabeceras, bloqueo de Host externo, CSRF, rate limiting, path traversal, ausencia de <code>&lt;form&gt;</code> y de scripts en línea.</li>
+      </ul>
+      <p>Verificación manual adicional en navegador (escritorio y móvil): las páginas cargan sin errores de consola ni violaciones de CSP, los campos de demostración no retienen ningún valor y el flujo completo registra los eventos esperados.</p>
+
+      <h2 id="conclusion"><span class="n">10</span>Conclusiones</h2>
+      <p>El denominador común de la ingeniería social es inducir decisiones rápidas y sin verificación. La contramedida más eficaz es un hábito: <b>detenerse, dudar y verificar</b> por un canal independiente. Connectly entrena ese reflejo mediante una simulación <b>ética, aislada y medible</b>, respaldada por documentación de arquitectura, análisis de riesgos, una estrategia de mitigación multicapa y materiales de concientización.</p>
+
+      <footer>
+        Connectly – Phishing Awareness Lab · Proyecto académico · Marca ficticia · Todos los ejemplos son ficticios.
+      </footer>
+    </article>
+  </body>
+</html>

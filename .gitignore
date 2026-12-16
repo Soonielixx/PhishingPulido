@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Base de datos local (se genera en tiempo de ejecución)
+backend/data/*.db
+backend/data/*.db-*
+
+# Variables de entorno y logs
+.env
+*.log
+npm-debug.log*
+
+# Sistema / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,44 @@
+{
+  "name": "connectly",
+  "version": "1.0.0",
+  "description": "Connectly – Phishing Awareness Lab. Simulación educativa de phishing que se ejecuta solo en el equipo local.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\"",
+    "check": "node scripts/check-env.js",
+    "db:seed": "node scripts/seed-db.js",
+    "db:reset": "node scripts/reset-db.js"
+  },
+  "nodemonConfig": {
+    "watch": [
+      "src"
+    ],
+    "ext": "js,json"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "phishing",
+    "awareness",
+    "education",
+    "lab",
+    "security"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "chart.js": "^4.6.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
